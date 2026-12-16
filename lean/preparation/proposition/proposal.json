@@ -1,0 +1,84 @@
+{
+  "clauses": [
+    {
+      "excerpt": "square grid",
+      "id": "square",
+      "lean_fragment": "grid45 (C*n) (C*n) P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "give universal",
+      "id": "all",
+      "lean_fragment": "universal45 n P",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-233e5cfc3e2efa654040fd0d7b445d8f8e543bc2",
+  "reading": {
+    "en": {
+      "contribution": "Bounding both coordinate ranges gives a quadratic bound on the number of sites.",
+      "credit": "De Fraysseix, Pach and Pollack give a rectangular grid. Schnyder independently gives a grid drawing bound. A square containing either grid suffices.",
+      "motivation": "A single square contains the rectangular drawing grids for all graphs of the same order.",
+      "statement": "There is an integer $C>0$ such that for each $n\\ge1$ the $Cn\\times Cn$ integer grid is universal for order $n$.",
+      "title": "A universal square grid of linear side length"
+    },
+    "zh": {
+      "contribution": "限制两个坐标的取值范围，便得到候选点数的二次上界。",
+      "credit": "de Fraysseix、Pach 和 Pollack 给出矩形格点画法，Schnyder 也独立给出了格点界。取包含相应格点的正方形即可。",
+      "motivation": "同阶的所有图都能使用同一个正方形中的格点。",
+      "statement": "存在正整数 $C$，使得对任意整数 $n\\ge1$，每边有 $Cn$ 个格点的正方形整数格点阵都是 $n$ 阶通用点集。",
+      "title": "边长为线性量级的通用方格"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-162240-84EB-LinearSideUniversalSquareGrid",
+  "review_scope": {
+    "boundary_cases": "At orders one and two use one site and two distinct sites respectively. Zero as a multiplier would give an empty grid at order one, so positivity is forced.",
+    "correspondence": {
+      "conclusion": "There is an integer $C>0$ such that for each $n\\ge1$ the $Cn\\times Cn$ integer grid is universal for order $n$.",
+      "correspondence": "A point belongs to the set exactly when its two real coordinates are the indicated nonnegative integer indices. Both indices have the same upper limit.",
+      "definitions": "Use labels in Fin n. Adjacent pairs are unordered. Closed segments for distinct edges may meet only at images of common labels. The additional vertex test also covers isolated vertices. By Fáry’s theorem planarity of simple graphs is equivalent to admitting such a drawing with unrestricted coordinates.  The two integer coordinate indices run independently from zero up to the grid dimensions, with the upper endpoints excluded.",
+      "hypotheses": "A universal set for order $n$ is a finite set in the real plane on which every simple planar graph on $n$ vertices admits an injective straight-line drawing. Edges meet only at common endpoints. No other vertex lies on an edge. The subset and labeling may depend on the graph. Grid sizes count lattice points in each direction, starting at zero.",
+      "reviewer": "site-review-zoia5XcAtVV3IwbuizFLDEeXJ2fXYlWNhLCjW2MKiGY",
+      "scope": "Pad the rectangle by unused lattice sites. Whether dimensions count intervals or lattice sites changes each by at most one, absorbed by the multiplier.",
+      "source_statement": "There is an integer $C>0$ such that for each $n\\ge1$ the $Cn\\times Cn$ integer grid is universal for order $n$."
+    },
+    "dependencies": "Finite graphs, finite sets, cardinalities and closed segments in the real plane. ",
+    "domains": "Natural orders, finite simple graphs with labeled vertices and finite sets in the real Euclidean plane. ",
+    "nonvacuity": "An edgeless graph is planar at every order. A triangle needs three noncollinear points. For a fixed order, take one drawing per labeled planar graph. The finite union of their vertex sets is universal.",
+    "preparer": "site-publication-233e5cfc3e2efa654040fd0d7b445d8f8e543bc2",
+    "reviewer": "site-review-zoia5XcAtVV3IwbuizFLDEeXJ2fXYlWNhLCjW2MKiGY",
+    "source_sha256": "21e289b822bc7c44e41bbf655f0e326b00dc1428dcef61d6f5cc91a6bc0c07c3",
+    "target_digest": "27e37b8437937db877ec2795e0185b0e9888a6595bbe8faf2202ecc4f50cc7bd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hubert de Fraysseix",
+      "János Pach",
+      "Richard Pollack",
+      "Walter Schnyder"
+    ],
+    "locator": "Problem 45, Partial results, square grid",
+    "path": "README.md",
+    "prior_credit": "De Fraysseix, Pach and Pollack give a rectangular grid. Schnyder independently gives a grid drawing bound. A square containing either grid suffices.",
+    "revision": "233e5cfc3e2efa654040fd0d7b445d8f8e543bc2",
+    "sha256": "21e289b822bc7c44e41bbf655f0e326b00dc1428dcef61d6f5cc91a6bc0c07c3"
+  },
+  "source_digest": "21e289b822bc7c44e41bbf655f0e326b00dc1428dcef61d6f5cc91a6bc0c07c3",
+  "sources": {
+    "README.md": {
+      "sha256": "21e289b822bc7c44e41bbf655f0e326b00dc1428dcef61d6f5cc91a6bc0c07c3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.Analysis.Convex.Segment\nimport Mathlib.Combinatorics.SimpleGraph.Basic\n\nabbrev Pt45 := EuclideanSpace ℝ (Fin 2)\n\ndef Drawing45 {n : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Pt45) : Prop :=\n  Function.Injective p ∧\n    ∀ u v x y, G.Adj u v → G.Adj x y → s(u,v) ≠ s(x,y) →\n      segment ℝ (p u) (p v) ∩ segment ℝ (p x) (p y) ⊆\n        p '' (({u,v} : Set (Fin n)) ∩ {x,y})\n\ndef Strict45 {n : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Pt45) : Prop :=\n  Drawing45 G p ∧ ∀ u v, G.Adj u v → ∀ w, p w ∈ segment ℝ (p u) (p v) → w = u ∨ w = v\n\ndef planar45 {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ p, Strict45 G p\n\ndef universal45 (n : ℕ) (P : Finset Pt45) : Prop :=\n  ∀ G : SimpleGraph (Fin n), planar45 G →\n    ∃ p, Strict45 G p ∧ ∀ i, p i ∈ P\n\ndef grid45 (w h : ℕ) (P : Finset Pt45) : Prop :=\n  ∀ x, x ∈ P ↔ ∃ i : Fin w, ∃ j : Fin h,\n    x 0 = (i.val : ℝ) ∧ x 1 = (j.val : ℝ)\n\ndef wishpool_target_prop : Prop :=\n  ∃ C : ℕ, ∀ n : ℕ, 1 ≤ n → ∃ P : Finset Pt45,\n    grid45 (C*n) (C*n) P ∧ universal45 n P",
+    "state": "preparing",
+    "target_digest": "27e37b8437937db877ec2795e0185b0e9888a6595bbe8faf2202ecc4f50cc7bd"
+  },
+  "target_id": "proposition"
+}
