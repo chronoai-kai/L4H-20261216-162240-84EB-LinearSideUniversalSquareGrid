@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "27e37b8437937db877ec2795e0185b0e9888a6595bbe8faf2202ecc4f50cc7bd",
-      "source": {
-        "revision": "233e5cfc3e2efa654040fd0d7b445d8f8e543bc2",
-        "path": "README.md",
-        "sha256": "21e289b822bc7c44e41bbf655f0e326b00dc1428dcef61d6f5cc91a6bc0c07c3",
-        "authors": [
-          "Hubert de Fraysseix",
-          "János Pach",
-          "Richard Pollack",
-          "Walter Schnyder"
-        ],
-        "locator": "Problem 45, Partial results, square grid",
-        "prior_credit": "De Fraysseix, Pach and Pollack give a rectangular grid. Schnyder independently gives a grid drawing bound. A square containing either grid suffices."
-      },
       "reading": {
         "en": {
           "statement": "There is an integer $C>0$ such that for each $n\\ge1$ the $Cn\\times Cn$ integer grid is universal for order $n$.",
@@ -38,7 +23,46 @@
           "title": "边长为线性量级的通用方格",
           "value": "限制两个坐标的取值范围，便得到候选点数的二次上界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At orders one and two use one site and two distinct sites respectively. Zero as a multiplier would give an empty grid at order one, so positivity is forced.",
+        "correspondence": {
+          "conclusion": "There is an integer $C>0$ such that for each $n\\ge1$ the $Cn\\times Cn$ integer grid is universal for order $n$.",
+          "correspondence": "A point belongs to the set exactly when its two real coordinates are the indicated nonnegative integer indices. Both indices have the same upper limit.",
+          "definitions": "Use labels in Fin n. Adjacent pairs are unordered. Closed segments for distinct edges may meet only at images of common labels. The additional vertex test also covers isolated vertices. By Fáry’s theorem planarity of simple graphs is equivalent to admitting such a drawing with unrestricted coordinates.  The two integer coordinate indices run independently from zero up to the grid dimensions, with the upper endpoints excluded.",
+          "hypotheses": "A universal set for order $n$ is a finite set in the real plane on which every simple planar graph on $n$ vertices admits an injective straight-line drawing. Edges meet only at common endpoints. No other vertex lies on an edge. The subset and labeling may depend on the graph. Grid sizes count lattice points in each direction, starting at zero.",
+          "reviewer": "site-review-zoia5XcAtVV3IwbuizFLDEeXJ2fXYlWNhLCjW2MKiGY",
+          "scope": "Pad the rectangle by unused lattice sites. Whether dimensions count intervals or lattice sites changes each by at most one, absorbed by the multiplier.",
+          "source_statement": "There is an integer $C>0$ such that for each $n\\ge1$ the $Cn\\times Cn$ integer grid is universal for order $n$."
+        },
+        "dependencies": "Finite graphs, finite sets, cardinalities and closed segments in the real plane. ",
+        "domains": "Natural orders, finite simple graphs with labeled vertices and finite sets in the real Euclidean plane. ",
+        "evidence": {
+          "audit_sha256": "87e9c800f5f91da923806a1306cc0836659414a28fd0bebcc4c6c0a3612271ad",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5efbcc7b4b14b59efbce3a17b2726726021c70235dae6caadafac897e286d291"
+        },
+        "nonvacuity": "An edgeless graph is planar at every order. A triangle needs three noncollinear points. For a fixed order, take one drawing per labeled planar graph. The finite union of their vertex sets is universal.",
+        "preparer": "site-publication-233e5cfc3e2efa654040fd0d7b445d8f8e543bc2",
+        "reviewer": "site-review-zoia5XcAtVV3IwbuizFLDEeXJ2fXYlWNhLCjW2MKiGY",
+        "source_sha256": "21e289b822bc7c44e41bbf655f0e326b00dc1428dcef61d6f5cc91a6bc0c07c3",
+        "target_digest": "27e37b8437937db877ec2795e0185b0e9888a6595bbe8faf2202ecc4f50cc7bd"
+      },
+      "source": {
+        "authors": [
+          "Hubert de Fraysseix",
+          "János Pach",
+          "Richard Pollack",
+          "Walter Schnyder"
+        ],
+        "locator": "Problem 45, Partial results, square grid",
+        "path": "README.md",
+        "prior_credit": "De Fraysseix, Pach and Pollack give a rectangular grid. Schnyder independently gives a grid drawing bound. A square containing either grid suffices.",
+        "revision": "233e5cfc3e2efa654040fd0d7b445d8f8e543bc2",
+        "sha256": "21e289b822bc7c44e41bbf655f0e326b00dc1428dcef61d6f5cc91a6bc0c07c3"
+      },
+      "state": "ready",
+      "target_digest": "27e37b8437937db877ec2795e0185b0e9888a6595bbe8faf2202ecc4f50cc7bd"
     }
   }
 }
