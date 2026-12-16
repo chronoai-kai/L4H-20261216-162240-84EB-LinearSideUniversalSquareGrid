@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-162240-84EB-LinearSideUniversalSquareGrid",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "27e37b8437937db877ec2795e0185b0e9888a6595bbe8faf2202ecc4f50cc7bd",
+      "source": {
+        "revision": "233e5cfc3e2efa654040fd0d7b445d8f8e543bc2",
+        "path": "README.md",
+        "sha256": "21e289b822bc7c44e41bbf655f0e326b00dc1428dcef61d6f5cc91a6bc0c07c3",
+        "authors": [
+          "Hubert de Fraysseix",
+          "János Pach",
+          "Richard Pollack",
+          "Walter Schnyder"
+        ],
+        "locator": "Problem 45, Partial results, square grid",
+        "prior_credit": "De Fraysseix, Pach and Pollack give a rectangular grid. Schnyder independently gives a grid drawing bound. A square containing either grid suffices."
+      },
+      "reading": {
+        "en": {
+          "statement": "There is an integer $C>0$ such that for each $n\\ge1$ the $Cn\\times Cn$ integer grid is universal for order $n$.",
+          "title": "A universal square grid of linear side length",
+          "value": "Bounding both coordinate ranges gives a quadratic bound on the number of sites."
+        },
+        "zh": {
+          "statement": "存在正整数 $C$，使得对任意整数 $n\\ge1$，每边有 $Cn$ 个格点的正方形整数格点阵都是 $n$ 阶通用点集。",
+          "title": "边长为线性量级的通用方格",
+          "value": "限制两个坐标的取值范围，便得到候选点数的二次上界。"
+        }
+      }
+    }
+  }
 }
